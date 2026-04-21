@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kd-ai-platform/contracts/request.schema.json",
+  "title": "AgentRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "createdAt",
+    "source",
+    "userGoal",
+    "scope",
+    "constraints",
+    "contextRefs"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "userGoal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "needsArchitecture",
+        "needsBackend",
+        "needsFrontend"
+      ],
+      "properties": {
+        "needsArchitecture": { "type": "boolean" },
+        "needsBackend": { "type": "boolean" },
+        "needsFrontend": { "type": "boolean" }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mustFollowBBGDocs",
+        "mustRespectADRs",
+        "mustUseExistingServicesWhenPossible"
+      ],
+      "properties": {
+        "mustFollowBBGDocs": { "type": "boolean" },
+        "mustRespectADRs": { "type": "boolean" },
+        "mustUseExistingServicesWhenPossible": { "type": "boolean" }
+      }
+    },
+    "contextRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "institutionalContextPath",
+        "projectManifestPath",
+        "documentCatalogPath"
+      ],
+      "properties": {
+        "institutionalContextPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectManifestPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentCatalogPath": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+---
+description: How to use Cursor with this repository
+globs:
+  - "**/*"
+alwaysApply: false
+---
+
+## Recommended Cursor workflow
+
+1. Run manager orchestrator first:
+   ```bash
+   cd orchestrator && npm run run -- "describe your feature"
+   ```
+2. Check the generated output files:
+   - `orchestrator/output/feature-model.latest.json` — what was classified
+   - `orchestrator/output/evidence-bundle.latest.json` — what was found in the repo
+   - `orchestrator/output/[front|backend]-patch-plan.latest.json` — what files to touch
+3. Ask Cursor to inspect with MCP tools if needed.
+4. Ask for file generation only after reviewing the patch plan.
+5. Review generated files in `agents/*/output/generated-files/` before applying.
+6. Use `repo-apply-agent` to apply with safety checks.
+
+## Bad workflow (leads to bad code)
+- Asking for full feature implementation without running orchestrator first
+- Allowing direct replacement of router.go, main.go, config.go, +layout.svelte
+- Generating files with TODO placeholders and calling them done
+- Inventing file paths without inspecting the real repo

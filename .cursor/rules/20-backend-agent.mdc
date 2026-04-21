@@ -1,0 +1,18 @@
+---
+description: Rules for backend-agent generation and patch planning
+globs:
+  - "agents/backend-agent/**/*"
+  - "agents/backend-inspection-agent/**/*"
+alwaysApply: true
+---
+
+- Inspect the real target service before generating code — use `repo-inspection.inspect_backend_service`.
+- Read `orchestrator/output/backend-patch-plan.latest.json` — the paths are based on real inspection, use them.
+- Read `orchestrator/output/evidence-bundle.latest.json` for real code examples from the BBG repo.
+- Respect each service's real structure: `cmd/`, `internal/`, `storage/`, `server/`, `httpapi/`, `clients/`.
+- Generate code via LLM with the real inspection context — never use static templates.
+- Create specialized new files (`*_handler.go`, `*_client.go`, `*_usecase.go`) — never replace central files.
+- `router.go`, `handlers.go`, `main.go`, `config.go` — always `insert-into-existing-file` or `review-first`.
+- Use `packages/contracts/*` when shared contracts are needed.
+- Generate docs updates in `docs/services/*` when service behavior changes.
+- Reject generation if the feature model has no `primaryService` — ask the user to clarify.

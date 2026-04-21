@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "repo-inspection": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "mcp/servers/repo-inspection/src/index.ts"
+      ],
+      "env": {
+        "BBG_REPO_ROOT": "${BBG_REPO_ROOT}"
+      }
+    },
+    "example-finder": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "mcp/servers/example-finder/src/index.ts"
+      ],
+      "env": {
+        "BBG_REPO_ROOT": "${BBG_REPO_ROOT}"
+      }
+    },
+    "patch-orchestrator": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "mcp/servers/patch-orchestrator/src/index.ts"
+      ],
+      "env": {
+        "BBG_REPO_ROOT": "${BBG_REPO_ROOT}"
+      }
+    }
+  }
+}

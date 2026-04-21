@@ -1,0 +1,16 @@
+---
+description: How Cursor should use local MCP servers
+globs:
+alwaysApply: true
+---
+
+When MCP tools are available:
+- ALWAYS prefer MCP inspection tools over guessing repo structure.
+- ALWAYS prefer MCP orchestration tools over writing patch paths manually.
+- Use MCP results to decide whether generation is safe.
+- If MCP inspection and a proposed path disagree, trust the inspection result.
+- If a MCP call fails, report the error — do not silently fall back to guessing.
+- The three MCP servers and their key tools:
+  - `repo-inspection`: `inspect_front_web`, `inspect_backend_service`, `list_templates`
+  - `example-finder`: `find_front_examples`, `find_backend_examples`, `find_template_override_examples`
+  - `patch-orchestrator`: `build_front_patch_plan`, `build_backend_patch_plan`, `classify_patch_risk`

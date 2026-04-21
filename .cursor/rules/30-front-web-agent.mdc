@@ -1,0 +1,17 @@
+---
+description: Rules for front-web-agent generation and brand-aware output
+globs:
+  - "agents/front-web-agent/**/*"
+  - "agents/front-web-inspection-agent/**/*"
+alwaysApply: true
+---
+
+- Inspect `apps/front-web` before generating — use `repo-inspection.inspect_front_web`.
+- Read `orchestrator/output/front-patch-plan.latest.json` — use the real paths from inspection.
+- Read `orchestrator/output/evidence-bundle.latest.json` for real Svelte examples.
+- Reuse route groups that already exist — especially `src/routes/(auth)` and `src/routes/(public)`.
+- Generate Svelte 5 code via LLM with real front-web inspection context.
+- Reuse API patterns from `src/lib/api/client.ts`.
+- For white-label features: generate shared base component + template overrides for each template found.
+- Never create a parallel route structure if an existing route group can host the feature.
+- `+layout.svelte`, `hooks.server.ts`, `template-registry.ts` — never replace, always insert or review-first.

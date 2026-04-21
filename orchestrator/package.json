@@ -1,0 +1,21 @@
+{
+  "name": "workflow-orchestrator",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run": "dotenv -e ../.env.workspace -- node --import tsx cli.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.54.0",
+    "@modelcontextprotocol/sdk": "^1.11.0",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "dotenv-cli": "^7.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

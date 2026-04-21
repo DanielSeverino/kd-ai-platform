@@ -1,0 +1,42 @@
+---
+description: Cursor orchestration rules for BBG — mandatory inspection-first flow
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Cursor orchestration rules
+
+When operating inside Cursor for BBG development:
+
+## Step 1 — Check orchestrator output
+Before writing a single line of code, verify these files exist:
+- `orchestrator/output/feature-model.latest.json`
+- `orchestrator/output/evidence-bundle.latest.json`
+
+If they don't exist, instruct the user:
+```
+Run first: cd orchestrator && npm run run -- "your feature goal"
+```
+
+## Step 2 — Read, don't guess
+- Read `feature-model.latest.json` to understand: featureType, primaryService, bffs, classificationConfidence
+- Read `evidence-bundle.latest.json` to understand: real route structure, real handler patterns
+- Read the relevant patch plan for the exact file paths to create or insert into
+
+## Step 3 — Use MCP to validate
+- Use `repo-inspection` to confirm any path before generating code into it
+- Use `example-finder` to find real analogues before inventing a pattern
+- Use `patch-orchestrator` to classify risk before applying
+
+## Step 4 — Generate with real context
+- For backend (Go): follow the service structure in `backendInspection.primary.files`
+- For frontend (Svelte): follow the route structure in `frontInspection.strategy`
+- For template overrides: one per template in `frontInspection.strategy.templateNames`
+
+## Hard rules — never break these
+1. Never replace `router.go`, `main.go`, `config.go`, `handlers.go` fully
+2. Never replace `+layout.svelte`, `hooks.server.ts`, `template-registry.ts` fully
+3. Never generate a file with TODO as the only content for a `create-new-file` operation
+4. Never invent a file path that wasn't found in inspection or patch plan
+5. Docs and contracts are part of every delivery — never skip them

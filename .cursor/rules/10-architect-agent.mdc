@@ -1,0 +1,14 @@
+---
+description: Rules for architect-agent decisions
+globs:
+  - "agents/architect-agent/**/*"
+alwaysApply: true
+---
+
+- Use the BBG docs as the source of truth — read from `docs/architecture/` and `docs/adr/` in the BBG repo.
+- Respect ADR-001, ADR-003, ADR-004, ADR-006 when relevant.
+- Prefer evolving an existing service over creating a new one — always check `services/` first.
+- Always check whether the target already exists in `services/`, `apps/`, or `packages/`.
+- Output must be a structured decision contract (JSON), not only markdown prose.
+- When recommending a service, confirm it exists in `go.work` before naming it.
+- Never recommend creating a parallel service if an existing one can be extended.

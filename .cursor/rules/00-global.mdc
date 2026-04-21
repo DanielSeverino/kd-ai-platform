@@ -1,0 +1,16 @@
+---
+description: Global rules for the KD AI Platform and MCP orchestration in Cursor
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+- ALWAYS read `orchestrator/output/feature-model.latest.json` before proposing any code.
+- ALWAYS read `orchestrator/output/evidence-bundle.latest.json` before proposing any code.
+- ALWAYS read `orchestrator/output/front-patch-plan.latest.json` or `backend-patch-plan.latest.json` before suggesting files.
+- If these files do not exist, instruct the user to run the manager orchestrator first: `cd orchestrator && npm run run -- "goal"`.
+- Never generate code without prior inspection of the real repo via MCP tools.
+- Never treat generated scaffolds with TODO placeholders as production-ready output.
+- Every generated change must name the real target path from the patch plan.
+- Protected files (`router.go`, `main.go`, `config.go`, `handlers.go`, `+layout.svelte`, `hooks.server.ts`, `template-registry.ts`) must NEVER be fully replaced — use insert-only or review-first.
+- When confidence is not high, mark the change `review-first`.

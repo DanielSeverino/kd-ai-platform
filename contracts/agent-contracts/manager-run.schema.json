@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kd-ai-platform/contracts/manager-run.schema.json",
+  "title": "ManagerRun",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "generatedAt",
+    "agent",
+    "userGoal",
+    "routing",
+    "inputs",
+    "outputs",
+    "status",
+    "finalSummary"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent": {
+      "type": "string",
+      "const": "manager-agent"
+    },
+    "userGoal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architectAgent",
+        "backendAgent",
+        "frontWebAgent"
+      ],
+      "properties": {
+        "architectAgent": { "type": "boolean" },
+        "backendAgent": { "type": "boolean" },
+        "frontWebAgent": { "type": "boolean" }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "institutionalContextPath"
+      ],
+      "properties": {
+        "institutionalContextPath": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architectDecision",
+        "backendDelivery",
+        "frontendDelivery"
+      ],
+      "properties": {
+        "architectDecision": {
+          "type": ["string", "null"]
+        },
+        "backendDelivery": {
+          "type": ["string", "null"]
+        },
+        "frontendDelivery": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "completed-with-warnings",
+        "failed",
+        "blocked"
+      ]
+    },
+    "finalSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecturalDecision",
+        "backendGenerated",
+        "frontendGenerated",
+        "keyTargets"
+      ],
+      "properties": {
+        "architecturalDecision": {
+          "type": "string"
+        },
+        "backendGenerated": {
+          "type": "boolean"
+        },
+        "frontendGenerated": {
+          "type": "boolean"
+        },
+        "keyTargets": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

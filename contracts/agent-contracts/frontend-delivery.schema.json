@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kd-ai-platform/contracts/frontend-delivery.schema.json",
+  "title": "FrontendDelivery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "generatedAt",
+    "agent",
+    "inputDecisionRef",
+    "inputBackendRef",
+    "delivery",
+    "uiPlan",
+    "implementationPlan",
+    "artifacts",
+    "dataContractsUsed",
+    "confidence"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent": {
+      "type": "string",
+      "const": "front-web-agent"
+    },
+    "inputDecisionRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputBackendRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "targetApp",
+        "requiresApiIntegration",
+        "apiSource"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "evolve",
+            "create",
+            "extend",
+            "refactor"
+          ]
+        },
+        "targetApp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiresApiIntegration": { "type": "boolean" },
+        "apiSource": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "uiPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pageType",
+        "userFlows",
+        "components"
+      ],
+      "properties": {
+        "pageType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "userFlows": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "components": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "implementationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filesToCreate",
+        "filesToUpdate"
+      ],
+      "properties": {
+        "filesToCreate": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "filesToUpdate": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedFiles"],
+      "properties": {
+        "generatedFiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "type"],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "dataContractsUsed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "level"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "level": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kd-ai-platform/contracts/architect-decision.schema.json",
+  "title": "ArchitectDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "generatedAt",
+    "agent",
+    "question",
+    "decision",
+    "evidence",
+    "architectureImpact",
+    "implementationIntent",
+    "risks",
+    "openQuestions",
+    "confidence"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent": {
+      "type": "string",
+      "const": "architect-agent"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "target",
+        "summary"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "evolve-existing-service",
+            "create-new-service",
+            "create-new-module",
+            "extend-bff",
+            "no-action-recommended",
+            "insufficient-context"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entitiesDetected",
+        "repositoryMatches",
+        "documentMatches"
+      ],
+      "properties": {
+        "entitiesDetected": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "repositoryMatches": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "documentMatches": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "architectureImpact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domainsTouched",
+        "servicesImpacted",
+        "requiresBackendWork",
+        "requiresFrontendWork",
+        "requiresBFFWork",
+        "suggestedBFFTargets",
+        "requiresNewService"
+      ],
+      "properties": {
+        "domainsTouched": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "servicesImpacted": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiresBackendWork": { "type": "boolean" },
+        "requiresFrontendWork": { "type": "boolean" },
+        "requiresBFFWork": { "type": "boolean" },
+        "suggestedBFFTargets": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiresNewService": { "type": "boolean" }
+      }
+    },
+    "implementationIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "frontend"
+      ],
+      "properties": {
+        "backend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "target"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "evolve",
+                "create",
+                "extend",
+                "refactor",
+                "none"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "frontend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "targetApp"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "create-or-evolve-screen",
+                "create-screen",
+                "evolve-screen",
+                "none"
+              ]
+            },
+            "targetApp": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "level"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "level": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    }
+  }
+}

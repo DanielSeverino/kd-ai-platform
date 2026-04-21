@@ -1,0 +1,16 @@
+---
+description: Patch safety and apply rules
+globs:
+  - "agents/repo-apply-agent/**/*"
+  - "agents/delivery-pack-agent/**/*"
+alwaysApply: true
+---
+
+- Default to `review-first` for existing files unless patch confidence is high.
+- Never overwrite `router.go`, `+layout.svelte`, `config.go`, `main.go`, or `handlers.go` as a whole file.
+- Never overwrite `hooks.server.ts` or `template-registry.ts` as a whole file.
+- Prefer insertion patches with explicit anchors (e.g. `// INSERT AFTER: route registration block`).
+- Apply automatic changes only when the target path was found during real repo inspection.
+- Keep an apply report for every run in `output/latest-apply-report.json`.
+- Before applying, run the path guard: path must be under `services/`, `apps/front-web/`, `apps/control-panel/`, `docs/`, or `packages/`.
+- Paths invented outside of inspection results are forbidden.

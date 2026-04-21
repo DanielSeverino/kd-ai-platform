@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.env.local
+output/latest-apply-report.json
+output/latest-summary.md

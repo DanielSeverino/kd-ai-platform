@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/design-layout-agent/input.schema.json",
+  "title": "Design Layout Agent Input",
+  "description": "Schema de entrada para o design-layout-agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "project",
+    "screen",
+    "platform",
+    "goal",
+    "audience",
+    "constraints",
+    "references",
+    "deliverables"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "description": "Identificador único da solicitação."
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome do projeto ou produto."
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domínio de negócio, ex: turismo, igaming, financeiro."
+        },
+        "description": {
+          "type": "string",
+          "description": "Resumo do projeto."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["discovery", "mvp", "growth", "scale", "redesign"],
+          "description": "Estágio atual do produto."
+        },
+        "brand": {
+          "$ref": "#/$defs/brand"
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome da tela ou fluxo."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "home",
+            "listing",
+            "details",
+            "checkout",
+            "dashboard",
+            "profile",
+            "search",
+            "authentication",
+            "settings",
+            "backoffice",
+            "onboarding",
+            "other"
+          ],
+          "description": "Tipo principal da tela."
+        },
+        "description": {
+          "type": "string",
+          "description": "Descrição funcional da tela."
+        },
+        "flow_name": {
+          "type": "string",
+          "description": "Nome do fluxo ao qual a tela pertence."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"],
+          "description": "Prioridade de negócio."
+        }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targets"],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["web", "mobile-web", "ios", "android", "tablet", "responsive"]
+          },
+          "description": "Plataformas alvo."
+        },
+        "primary_target": {
+          "type": "string",
+          "enum": ["web", "mobile-web", "ios", "android", "tablet", "responsive"],
+          "description": "Plataforma principal."
+        },
+        "mobile_first": {
+          "type": "boolean",
+          "default": true,
+          "description": "Indica se a tela deve ser pensada com abordagem mobile-first."
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_goal"],
+      "properties": {
+        "primary_goal": {
+          "type": "string",
+          "description": "Objetivo principal da tela."
+        },
+        "secondary_goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Objetivos secundários."
+        },
+        "primary_cta": {
+          "type": "string",
+          "description": "CTA principal esperado."
+        },
+        "success_metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Métricas ou sinais de sucesso esperados."
+        }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_users"],
+      "properties": {
+        "primary_users": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Público principal da interface."
+        },
+        "user_context": {
+          "type": "string",
+          "description": "Contexto de uso, ex: pressa, mobile, ambiente externo, jornada noturna."
+        },
+        "experience_level": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced", "mixed"],
+          "description": "Nível de familiaridade do usuário com produtos digitais."
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Idiomas exigidos para a interface."
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must_follow_design_system"],
+      "properties": {
+        "must_follow_design_system": {
+          "type": "boolean",
+          "const": true,
+          "description": "Sempre verdadeiro para reforçar aderência ao design system."
+        },
+        "accessibility_level": {
+          "type": "string",
+          "enum": ["none", "basic", "wcag-aa", "wcag-aaa"],
+          "default": "wcag-aa",
+          "description": "Nível mínimo de acessibilidade."
+        },
+        "preferred_style": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Estilo visual desejado, ex: premium, clean, tropical, corporate."
+        },
+        "forbidden_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Padrões proibidos, ex: dark pattern, excesso de popups, carrossel automático."
+        },
+        "technical_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Restrições técnicas importantes."
+        },
+        "content_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Restrições de texto, idioma, tamanho ou formato."
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "description": "Referências visuais e funcionais para análise."
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "must_have_sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Seções obrigatórias."
+        },
+        "must_have_components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Componentes obrigatórios."
+        },
+        "must_have_states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "default",
+              "hover",
+              "focus",
+              "active",
+              "disabled",
+              "loading",
+              "empty",
+              "error",
+              "success"
+            ]
+          },
+          "description": "Estados obrigatórios."
+        },
+        "must_not_do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Itens proibidos ou abordagens indesejadas."
+        }
+      }
+    },
+    "design_system_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "figma_file_id": {
+          "type": "string",
+          "description": "Identificador do arquivo do design system no Figma."
+        },
+        "library_name": {
+          "type": "string",
+          "description": "Nome da library principal."
+        },
+        "template_name": {
+          "type": "string",
+          "description": "Template ou preset recomendado."
+        },
+        "component_whitelist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Lista de componentes permitidos ou preferenciais."
+        }
+      }
+    },
+    "deliverables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publish_to_figma", "generate_handoff"],
+      "properties": {
+        "publish_to_figma": {
+          "type": "boolean",
+          "description": "Se verdadeiro, o agente deve publicar a saída no Figma."
+        },
+        "generate_handoff": {
+          "type": "boolean",
+          "description": "Se verdadeiro, o agente deve gerar handoff para frontend."
+        },
+        "generate_wireframe": {
+          "type": "boolean",
+          "default": true,
+          "description": "Se deve incluir wireframe."
+        },
+        "generate_high_fidelity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Se deve incluir layout de alta fidelidade."
+        },
+        "generate_responsive_versions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Se deve gerar versões responsivas."
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Campo livre para contexto adicional do ecossistema de agentes."
+    }
+  },
+  "$defs": {
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "personality": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["url", "image", "figma", "app", "note", "competitor"],
+          "description": "Tipo da referência."
+        },
+        "value": {
+          "type": "string",
+          "description": "Valor principal da referência, como URL, caminho ou descrição."
+        },
+        "label": {
+          "type": "string",
+          "description": "Nome amigável da referência."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Observações sobre o que aproveitar ou evitar."
+        }
+      }
+    }
+  }
+}

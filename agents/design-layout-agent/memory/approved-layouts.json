@@ -1,0 +1,1019 @@
+[
+  {
+    "request_id": "req-001",
+    "timestamp": "2026-04-20T19:50:35.040Z",
+    "approved": true,
+    "input": {
+      "request_id": "req-001",
+      "project": {
+        "name": "Travel Platform",
+        "domain": "tourism",
+        "description": "Plataforma de turismo com passeios e transfers.",
+        "stage": "mvp",
+        "brand": {
+          "name": "Voyara",
+          "personality": [
+            "premium",
+            "clear",
+            "modern"
+          ],
+          "colors": [
+            "#0E2238",
+            "#CDAA64",
+            "#F7F4EE"
+          ],
+          "keywords": [
+            "tropical",
+            "luxury",
+            "clean"
+          ]
+        }
+      },
+      "screen": {
+        "name": "Home Page",
+        "type": "home",
+        "description": "Tela inicial para descoberta e busca.",
+        "flow_name": "landing",
+        "priority": "high"
+      },
+      "platform": {
+        "targets": [
+          "web",
+          "responsive"
+        ],
+        "primary_target": "web",
+        "mobile_first": true
+      },
+      "goal": {
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "secondary_goals": [
+          "estimular descoberta",
+          "reforçar confiança"
+        ],
+        "primary_cta": "Buscar passeios",
+        "success_metrics": [
+          "CTR no hero",
+          "conversão para listagem"
+        ]
+      },
+      "audience": {
+        "primary_users": [
+          "turistas internacionais",
+          "famílias",
+          "casais"
+        ],
+        "user_context": "mobile, pouco tempo, comparação rápida",
+        "experience_level": "mixed",
+        "languages": [
+          "pt-BR",
+          "en",
+          "es"
+        ]
+      },
+      "constraints": {
+        "must_follow_design_system": true,
+        "accessibility_level": "wcag-aa",
+        "preferred_style": [
+          "premium",
+          "clean",
+          "tropical"
+        ],
+        "forbidden_patterns": [
+          "dark patterns",
+          "carrossel automático"
+        ],
+        "technical_constraints": [
+          "frontend em Svelte"
+        ],
+        "content_constraints": [
+          "headline curta",
+          "CTA objetivo"
+        ]
+      },
+      "references": [
+        {
+          "type": "url",
+          "value": "https://bestwaypuntacana.com/",
+          "label": "Best Way Punta Cana",
+          "notes": "aproveitar clareza, evitar visual tradicional"
+        },
+        {
+          "type": "url",
+          "value": "https://rennytravel.com/",
+          "label": "Renny Travel",
+          "notes": "aproveitar estrutura comercial, evitar aparência genérica"
+        }
+      ],
+      "requirements": {
+        "must_have_sections": [
+          "hero",
+          "categorias",
+          "prova social",
+          "cta final"
+        ],
+        "must_have_components": [
+          "search",
+          "cards",
+          "buttons"
+        ],
+        "must_have_states": [
+          "default",
+          "hover",
+          "loading",
+          "empty"
+        ],
+        "must_not_do": [
+          "copiar layout de concorrente"
+        ]
+      },
+      "design_system_context": {
+        "figma_file_id": "sandbox-file-id",
+        "library_name": "Main Design System",
+        "template_name": "premium-travel-v1",
+        "component_whitelist": [
+          "HeroSection",
+          "Card",
+          "SearchBar",
+          "Button"
+        ]
+      },
+      "deliverables": {
+        "publish_to_figma": false,
+        "generate_handoff": true,
+        "generate_wireframe": true,
+        "generate_high_fidelity": true,
+        "generate_responsive_versions": true
+      },
+      "metadata": {
+        "requested_by": "manager-agent"
+      }
+    },
+    "output": {
+      "request_id": "req-001",
+      "status": "success",
+      "summary": {
+        "screen_name": "Home Page",
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "design_direction": "Structured home focused on Aumentar conversão para busca de passeios, following premium, clean, tropical.",
+        "ux_rationale": "The layout was derived through staged analysis, information architecture planning, system-compliant composition, and final critical validation."
+      },
+      "reference_analysis": {
+        "insights_used": [
+          "hero com busca central"
+        ],
+        "patterns_avoided": [
+          "muitos CTAs"
+        ],
+        "structure_patterns": [
+          "hero > categorias > listagem"
+        ],
+        "component_patterns": [
+          "cards"
+        ],
+        "ux_strengths": [
+          "clareza"
+        ],
+        "ux_weaknesses": [
+          "densidade"
+        ],
+        "originality_note": "Sem cópia literal."
+      },
+      "information_architecture": {
+        "sections": [
+          {
+            "order": 1,
+            "name": "Hero",
+            "purpose": "Apresentar valor e permitir busca",
+            "key_elements": [
+              "headline",
+              "search",
+              "cta"
+            ]
+          },
+          {
+            "order": 2,
+            "name": "Categorias",
+            "purpose": "Facilitar descoberta",
+            "key_elements": [
+              "cards"
+            ]
+          }
+        ],
+        "primary_cta": "Buscar passeios",
+        "secondary_ctas": [
+          "Ver detalhes"
+        ]
+      },
+      "components_used": [
+        {
+          "name": "HeroSection",
+          "source": "design-system",
+          "variant": "search-hero",
+          "purpose": "apresentar valor e busca"
+        },
+        {
+          "name": "Card",
+          "source": "design-system",
+          "variant": "vertical",
+          "purpose": "listar categorias"
+        }
+      ],
+      "states_covered": [
+        "default",
+        "hover",
+        "loading",
+        "empty"
+      ],
+      "responsive_behavior": {
+        "mobile_strategy": "empilhar e priorizar busca",
+        "desktop_strategy": "hero amplo e grid de cards",
+        "breakpoints_considered": [
+          "mobile",
+          "tablet",
+          "desktop"
+        ]
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "CTA clarity",
+            "status": "passed",
+            "notes": "CTA principal está claro"
+          },
+          {
+            "name": "Hierarchy",
+            "status": "passed"
+          },
+          {
+            "name": "Accessibility",
+            "status": "warning",
+            "notes": "revisar contraste do texto secundário"
+          }
+        ],
+        "issues_found": [
+          "contraste do texto secundário"
+        ],
+        "recommendations": [
+          "ajustar contraste do texto secundário"
+        ]
+      },
+      "deliverables": {
+        "figma": {
+          "published": false
+        },
+        "handoff": {
+          "generated": true,
+          "frontend_notes": [
+            "Implement section \"Hero\" as order 1 with purpose: Apresentar valor e permitir busca.",
+            "Implement section \"Categorias\" as order 2 with purpose: Facilitar descoberta.",
+            "Use component \"HeroSection\" from \"design-system\" with variant \"search-hero\".",
+            "Use component \"Card\" from \"design-system\" with variant \"vertical\".",
+            "Mobile behavior: empilhar e priorizar busca",
+            "Desktop behavior: hero amplo e grid de cards"
+          ],
+          "implementation_priority": "high",
+          "assets_required": []
+        },
+        "wireframe_generated": true,
+        "high_fidelity_generated": true
+      },
+      "memory_record": {
+        "save_to_memory": true,
+        "tags": [
+          "Travel Platform",
+          "tourism",
+          "home",
+          "web",
+          "responsive"
+        ],
+        "approval_candidate": true
+      },
+      "errors": []
+    }
+  },
+  {
+    "request_id": "req-001",
+    "timestamp": "2026-04-20T20:49:40.987Z",
+    "approved": true,
+    "input": {
+      "request_id": "req-001",
+      "project": {
+        "name": "Travel Platform",
+        "domain": "tourism",
+        "description": "Plataforma de turismo com passeios e transfers.",
+        "stage": "mvp",
+        "brand": {
+          "name": "Voyara",
+          "personality": [
+            "premium",
+            "clear",
+            "modern"
+          ],
+          "colors": [
+            "#0E2238",
+            "#CDAA64",
+            "#F7F4EE"
+          ],
+          "keywords": [
+            "tropical",
+            "luxury",
+            "clean"
+          ]
+        }
+      },
+      "screen": {
+        "name": "Home Page",
+        "type": "home",
+        "description": "Tela inicial para descoberta e busca.",
+        "flow_name": "landing",
+        "priority": "high"
+      },
+      "platform": {
+        "targets": [
+          "web",
+          "responsive"
+        ],
+        "primary_target": "web",
+        "mobile_first": true
+      },
+      "goal": {
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "secondary_goals": [
+          "estimular descoberta",
+          "reforçar confiança"
+        ],
+        "primary_cta": "Buscar passeios",
+        "success_metrics": [
+          "CTR no hero",
+          "conversão para listagem"
+        ]
+      },
+      "audience": {
+        "primary_users": [
+          "turistas internacionais",
+          "famílias",
+          "casais"
+        ],
+        "user_context": "mobile, pouco tempo, comparação rápida",
+        "experience_level": "mixed",
+        "languages": [
+          "pt-BR",
+          "en",
+          "es"
+        ]
+      },
+      "constraints": {
+        "must_follow_design_system": true,
+        "accessibility_level": "wcag-aa",
+        "preferred_style": [
+          "premium",
+          "clean",
+          "tropical"
+        ],
+        "forbidden_patterns": [
+          "dark patterns",
+          "carrossel automático"
+        ],
+        "technical_constraints": [
+          "frontend em Svelte"
+        ],
+        "content_constraints": [
+          "headline curta",
+          "CTA objetivo"
+        ]
+      },
+      "references": [
+        {
+          "type": "url",
+          "value": "https://bestwaypuntacana.com/",
+          "label": "Best Way Punta Cana",
+          "notes": "aproveitar clareza, evitar visual tradicional"
+        },
+        {
+          "type": "url",
+          "value": "https://rennytravel.com/",
+          "label": "Renny Travel",
+          "notes": "aproveitar estrutura comercial, evitar aparência genérica"
+        }
+      ],
+      "requirements": {
+        "must_have_sections": [
+          "hero",
+          "categorias",
+          "prova social",
+          "cta final"
+        ],
+        "must_have_components": [
+          "search",
+          "cards",
+          "buttons"
+        ],
+        "must_have_states": [
+          "default",
+          "hover",
+          "loading",
+          "empty"
+        ],
+        "must_not_do": [
+          "copiar layout de concorrente"
+        ]
+      },
+      "design_system_context": {
+        "figma_file_id": "sandbox-file-id",
+        "library_name": "Main Design System",
+        "template_name": "premium-travel-v1",
+        "component_whitelist": [
+          "HeroSection",
+          "Card",
+          "SearchBar",
+          "Button"
+        ]
+      },
+      "deliverables": {
+        "publish_to_figma": false,
+        "generate_handoff": true,
+        "generate_wireframe": true,
+        "generate_high_fidelity": true,
+        "generate_responsive_versions": true
+      },
+      "metadata": {
+        "requested_by": "manager-agent"
+      }
+    },
+    "output": {
+      "request_id": "req-001",
+      "status": "success",
+      "summary": {
+        "screen_name": "Home Page",
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "design_direction": "Structured home focused on Aumentar conversão para busca de passeios, following premium, clean, tropical.",
+        "ux_rationale": "The layout was derived through staged analysis, information architecture planning, system-compliant composition, and final critical validation."
+      },
+      "reference_analysis": {
+        "insights_used": [
+          "hero com busca central"
+        ],
+        "patterns_avoided": [
+          "muitos CTAs"
+        ],
+        "structure_patterns": [
+          "hero > categorias > listagem"
+        ],
+        "component_patterns": [
+          "cards"
+        ],
+        "ux_strengths": [
+          "clareza"
+        ],
+        "ux_weaknesses": [
+          "densidade"
+        ],
+        "originality_note": "Sem cópia literal."
+      },
+      "information_architecture": {
+        "sections": [
+          {
+            "order": 1,
+            "name": "Hero",
+            "purpose": "Apresentar valor e permitir busca",
+            "key_elements": [
+              "headline",
+              "search",
+              "cta"
+            ]
+          },
+          {
+            "order": 2,
+            "name": "Categorias",
+            "purpose": "Facilitar descoberta",
+            "key_elements": [
+              "cards"
+            ]
+          }
+        ],
+        "primary_cta": "Buscar passeios",
+        "secondary_ctas": [
+          "Ver detalhes"
+        ]
+      },
+      "components_used": [
+        {
+          "name": "HeroSection",
+          "source": "design-system",
+          "variant": "search-hero",
+          "purpose": "apresentar valor e busca"
+        },
+        {
+          "name": "Card",
+          "source": "design-system",
+          "variant": "vertical",
+          "purpose": "listar categorias"
+        }
+      ],
+      "states_covered": [
+        "default",
+        "hover",
+        "loading",
+        "empty"
+      ],
+      "responsive_behavior": {
+        "mobile_strategy": "empilhar e priorizar busca",
+        "desktop_strategy": "hero amplo e grid de cards",
+        "breakpoints_considered": [
+          "mobile",
+          "tablet",
+          "desktop"
+        ]
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "CTA clarity",
+            "status": "passed",
+            "notes": "CTA principal está claro"
+          },
+          {
+            "name": "Hierarchy",
+            "status": "passed"
+          },
+          {
+            "name": "Accessibility",
+            "status": "warning",
+            "notes": "revisar contraste do texto secundário"
+          }
+        ],
+        "issues_found": [
+          "contraste do texto secundário"
+        ],
+        "recommendations": [
+          "ajustar contraste do texto secundário"
+        ]
+      },
+      "deliverables": {
+        "figma": {
+          "published": false
+        },
+        "handoff": {
+          "generated": true,
+          "frontend_notes": [
+            "Implement section \"Hero\" in order 1 with purpose \"Apresentar valor e permitir busca\".",
+            "Implement section \"Categorias\" in order 2 with purpose \"Facilitar descoberta\".",
+            "Use component \"HeroSection\" from \"design-system\" with variant \"search-hero\".",
+            "Use component \"Card\" from \"design-system\" with variant \"vertical\".",
+            "Mobile strategy: empilhar e priorizar busca",
+            "Desktop strategy: hero amplo e grid de cards",
+            "Validation recommendation: ajustar contraste do texto secundário"
+          ],
+          "implementation_priority": "high",
+          "assets_required": []
+        },
+        "wireframe_generated": true,
+        "high_fidelity_generated": true
+      },
+      "memory_record": {
+        "save_to_memory": true,
+        "tags": [
+          "Travel Platform",
+          "tourism",
+          "home",
+          "web",
+          "responsive"
+        ],
+        "approval_candidate": true
+      },
+      "frontend_handoff": {
+        "request_id": "req-001",
+        "screen_name": "Home Page",
+        "screen_type": "home",
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "implementation_priority": "high",
+        "sections": [
+          {
+            "order": 1,
+            "name": "Hero",
+            "purpose": "Apresentar valor e permitir busca",
+            "key_elements": [
+              "headline",
+              "search",
+              "cta"
+            ]
+          },
+          {
+            "order": 2,
+            "name": "Categorias",
+            "purpose": "Facilitar descoberta",
+            "key_elements": [
+              "cards"
+            ]
+          }
+        ],
+        "components": [
+          {
+            "name": "HeroSection",
+            "source": "design-system",
+            "variant": "search-hero",
+            "purpose": "apresentar valor e busca"
+          },
+          {
+            "name": "Card",
+            "source": "design-system",
+            "variant": "vertical",
+            "purpose": "listar categorias"
+          }
+        ],
+        "states": [
+          "default",
+          "hover",
+          "loading",
+          "empty"
+        ],
+        "responsive_behavior": {
+          "mobile_strategy": "empilhar e priorizar busca",
+          "desktop_strategy": "hero amplo e grid de cards",
+          "breakpoints_considered": [
+            "mobile",
+            "tablet",
+            "desktop"
+          ]
+        },
+        "implementation_notes": [
+          "Implement section \"Hero\" in order 1 with purpose \"Apresentar valor e permitir busca\".",
+          "Implement section \"Categorias\" in order 2 with purpose \"Facilitar descoberta\".",
+          "Use component \"HeroSection\" from \"design-system\" with variant \"search-hero\".",
+          "Use component \"Card\" from \"design-system\" with variant \"vertical\".",
+          "Mobile strategy: empilhar e priorizar busca",
+          "Desktop strategy: hero amplo e grid de cards",
+          "Validation recommendation: ajustar contraste do texto secundário"
+        ],
+        "validation_warnings": [
+          "Accessibility: revisar contraste do texto secundário"
+        ],
+        "assets_required": []
+      }
+    }
+  },
+  {
+    "request_id": "req-001",
+    "timestamp": "2026-04-20T21:19:51.217Z",
+    "approved": true,
+    "input": {
+      "request_id": "req-001",
+      "project": {
+        "name": "Travel Platform",
+        "domain": "tourism",
+        "description": "Plataforma de turismo com passeios e transfers.",
+        "stage": "mvp",
+        "brand": {
+          "name": "Voyara",
+          "personality": [
+            "premium",
+            "clear",
+            "modern"
+          ],
+          "colors": [
+            "#0E2238",
+            "#CDAA64",
+            "#F7F4EE"
+          ],
+          "keywords": [
+            "tropical",
+            "luxury",
+            "clean"
+          ]
+        }
+      },
+      "screen": {
+        "name": "Home Page",
+        "type": "home",
+        "description": "Tela inicial para descoberta e busca.",
+        "flow_name": "landing",
+        "priority": "high"
+      },
+      "platform": {
+        "targets": [
+          "web",
+          "responsive"
+        ],
+        "primary_target": "web",
+        "mobile_first": true
+      },
+      "goal": {
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "secondary_goals": [
+          "estimular descoberta",
+          "reforçar confiança"
+        ],
+        "primary_cta": "Buscar passeios",
+        "success_metrics": [
+          "CTR no hero",
+          "conversão para listagem"
+        ]
+      },
+      "audience": {
+        "primary_users": [
+          "turistas internacionais",
+          "famílias",
+          "casais"
+        ],
+        "user_context": "mobile, pouco tempo, comparação rápida",
+        "experience_level": "mixed",
+        "languages": [
+          "pt-BR",
+          "en",
+          "es"
+        ]
+      },
+      "constraints": {
+        "must_follow_design_system": true,
+        "accessibility_level": "wcag-aa",
+        "preferred_style": [
+          "premium",
+          "clean",
+          "tropical"
+        ],
+        "forbidden_patterns": [
+          "dark patterns",
+          "carrossel automático"
+        ],
+        "technical_constraints": [
+          "frontend em Svelte"
+        ],
+        "content_constraints": [
+          "headline curta",
+          "CTA objetivo"
+        ]
+      },
+      "references": [
+        {
+          "type": "url",
+          "value": "https://bestwaypuntacana.com/",
+          "label": "Best Way Punta Cana",
+          "notes": "aproveitar clareza, evitar visual tradicional"
+        },
+        {
+          "type": "url",
+          "value": "https://rennytravel.com/",
+          "label": "Renny Travel",
+          "notes": "aproveitar estrutura comercial, evitar aparência genérica"
+        }
+      ],
+      "requirements": {
+        "must_have_sections": [
+          "hero",
+          "categorias",
+          "prova social",
+          "cta final"
+        ],
+        "must_have_components": [
+          "search",
+          "cards",
+          "buttons"
+        ],
+        "must_have_states": [
+          "default",
+          "hover",
+          "loading",
+          "empty"
+        ],
+        "must_not_do": [
+          "copiar layout de concorrente"
+        ]
+      },
+      "design_system_context": {
+        "figma_file_id": "sandbox-file-id",
+        "library_name": "Main Design System",
+        "template_name": "premium-travel-v1",
+        "component_whitelist": [
+          "HeroSection",
+          "Card",
+          "SearchBar",
+          "Button"
+        ]
+      },
+      "deliverables": {
+        "publish_to_figma": false,
+        "generate_handoff": true,
+        "generate_wireframe": true,
+        "generate_high_fidelity": true,
+        "generate_responsive_versions": true
+      },
+      "metadata": {
+        "requested_by": "manager-agent"
+      }
+    },
+    "output": {
+      "request_id": "req-001",
+      "status": "success",
+      "summary": {
+        "screen_name": "Home Page",
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "design_direction": "Structured home focused on Aumentar conversão para busca de passeios, following premium, clean, tropical.",
+        "ux_rationale": "The layout was derived through staged analysis, information architecture planning, system-compliant composition, and final critical validation."
+      },
+      "reference_analysis": {
+        "insights_used": [
+          "hero com busca central"
+        ],
+        "patterns_avoided": [
+          "muitos CTAs"
+        ],
+        "structure_patterns": [
+          "hero > categorias > listagem"
+        ],
+        "component_patterns": [
+          "cards"
+        ],
+        "ux_strengths": [
+          "clareza"
+        ],
+        "ux_weaknesses": [
+          "densidade"
+        ],
+        "originality_note": "Sem cópia literal."
+      },
+      "information_architecture": {
+        "sections": [
+          {
+            "order": 1,
+            "name": "Hero",
+            "purpose": "Apresentar valor e permitir busca",
+            "key_elements": [
+              "headline",
+              "search",
+              "cta"
+            ]
+          },
+          {
+            "order": 2,
+            "name": "Categorias",
+            "purpose": "Facilitar descoberta",
+            "key_elements": [
+              "cards"
+            ]
+          }
+        ],
+        "primary_cta": "Buscar passeios",
+        "secondary_ctas": [
+          "Ver detalhes"
+        ]
+      },
+      "components_used": [
+        {
+          "name": "HeroSection",
+          "source": "design-system",
+          "variant": "search-hero",
+          "purpose": "apresentar valor e busca"
+        },
+        {
+          "name": "Card",
+          "source": "design-system",
+          "variant": "vertical",
+          "purpose": "listar categorias"
+        }
+      ],
+      "states_covered": [
+        "default",
+        "hover",
+        "loading",
+        "empty"
+      ],
+      "responsive_behavior": {
+        "mobile_strategy": "empilhar e priorizar busca",
+        "desktop_strategy": "hero amplo e grid de cards",
+        "breakpoints_considered": [
+          "mobile",
+          "tablet",
+          "desktop"
+        ]
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "CTA clarity",
+            "status": "passed",
+            "notes": "CTA principal está claro"
+          },
+          {
+            "name": "Hierarchy",
+            "status": "passed"
+          },
+          {
+            "name": "Accessibility",
+            "status": "warning",
+            "notes": "revisar contraste do texto secundário"
+          }
+        ],
+        "issues_found": [
+          "contraste do texto secundário"
+        ],
+        "recommendations": [
+          "ajustar contraste do texto secundário"
+        ]
+      },
+      "deliverables": {
+        "figma": {
+          "published": false
+        },
+        "handoff": {
+          "generated": true,
+          "frontend_notes": [
+            "Implement section \"Hero\" in order 1 with purpose \"Apresentar valor e permitir busca\".",
+            "Implement section \"Categorias\" in order 2 with purpose \"Facilitar descoberta\".",
+            "Use component \"HeroSection\" from \"design-system\" with variant \"search-hero\".",
+            "Use component \"Card\" from \"design-system\" with variant \"vertical\".",
+            "Mobile strategy: empilhar e priorizar busca",
+            "Desktop strategy: hero amplo e grid de cards",
+            "Validation recommendation: ajustar contraste do texto secundário"
+          ],
+          "implementation_priority": "high",
+          "assets_required": []
+        },
+        "wireframe_generated": true,
+        "high_fidelity_generated": true
+      },
+      "memory_record": {
+        "save_to_memory": true,
+        "tags": [
+          "Travel Platform",
+          "tourism",
+          "home",
+          "web",
+          "responsive"
+        ],
+        "approval_candidate": true
+      },
+      "frontend_handoff": {
+        "request_id": "req-001",
+        "screen_name": "Home Page",
+        "screen_type": "home",
+        "primary_goal": "Aumentar conversão para busca de passeios",
+        "implementation_priority": "high",
+        "sections": [
+          {
+            "order": 1,
+            "name": "Hero",
+            "purpose": "Apresentar valor e permitir busca",
+            "key_elements": [
+              "headline",
+              "search",
+              "cta"
+            ]
+          },
+          {
+            "order": 2,
+            "name": "Categorias",
+            "purpose": "Facilitar descoberta",
+            "key_elements": [
+              "cards"
+            ]
+          }
+        ],
+        "components": [
+          {
+            "name": "HeroSection",
+            "source": "design-system",
+            "variant": "search-hero",
+            "purpose": "apresentar valor e busca"
+          },
+          {
+            "name": "Card",
+            "source": "design-system",
+            "variant": "vertical",
+            "purpose": "listar categorias"
+          }
+        ],
+        "states": [
+          "default",
+          "hover",
+          "loading",
+          "empty"
+        ],
+        "responsive_behavior": {
+          "mobile_strategy": "empilhar e priorizar busca",
+          "desktop_strategy": "hero amplo e grid de cards",
+          "breakpoints_considered": [
+            "mobile",
+            "tablet",
+            "desktop"
+          ]
+        },
+        "implementation_notes": [
+          "Implement section \"Hero\" in order 1 with purpose \"Apresentar valor e permitir busca\".",
+          "Implement section \"Categorias\" in order 2 with purpose \"Facilitar descoberta\".",
+          "Use component \"HeroSection\" from \"design-system\" with variant \"search-hero\".",
+          "Use component \"Card\" from \"design-system\" with variant \"vertical\".",
+          "Mobile strategy: empilhar e priorizar busca",
+          "Desktop strategy: hero amplo e grid de cards",
+          "Validation recommendation: ajustar contraste do texto secundário"
+        ],
+        "validation_warnings": [
+          "Accessibility: revisar contraste do texto secundário"
+        ],
+        "assets_required": []
+      }
+    }
+  }
+]

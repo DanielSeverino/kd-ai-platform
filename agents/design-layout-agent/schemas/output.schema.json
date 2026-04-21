@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/design-layout-agent/output.schema.json",
+  "title": "Design Layout Agent Output",
+  "description": "Schema de saída para o design-layout-agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "status",
+    "summary",
+    "reference_analysis",
+    "information_architecture",
+    "components_used",
+    "validation",
+    "deliverables"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "description": "Identificador da solicitação recebida."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "partial_success", "failed"],
+      "description": "Resultado geral da execução."
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["screen_name", "primary_goal", "design_direction"],
+      "properties": {
+        "screen_name": {
+          "type": "string",
+          "description": "Nome da tela entregue."
+        },
+        "primary_goal": {
+          "type": "string",
+          "description": "Objetivo principal da tela."
+        },
+        "design_direction": {
+          "type": "string",
+          "description": "Resumo do direcionamento visual adotado."
+        },
+        "ux_rationale": {
+          "type": "string",
+          "description": "Justificativa resumida das principais decisões de UX."
+        }
+      }
+    },
+    "reference_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["insights_used", "patterns_avoided"],
+      "properties": {
+        "insights_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Insights aproveitados das referências."
+        },
+        "patterns_avoided": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Padrões observados mas propositalmente evitados."
+        },
+        "structure_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Padrões estruturais identificados nas referências."
+        },
+        "component_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Padrões de componentes identificados."
+        },
+        "ux_strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Pontos fortes de UX encontrados."
+        },
+        "ux_weaknesses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fraquezas de UX observadas."
+        },
+        "originality_note": {
+          "type": "string",
+          "description": "Registro reforçando que não houve cópia literal."
+        }
+      }
+    },
+    "information_architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sections"],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/section"
+          },
+          "description": "Lista ordenada de seções da interface."
+        },
+        "primary_cta": {
+          "type": "string",
+          "description": "CTA principal implementado."
+        },
+        "secondary_ctas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "CTAs secundários relevantes."
+        }
+      }
+    },
+    "components_used": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "description": "Componentes utilizados na interface."
+    },
+    "states_covered": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "default",
+          "hover",
+          "focus",
+          "active",
+          "disabled",
+          "loading",
+          "empty",
+          "error",
+          "success"
+        ]
+      },
+      "description": "Estados contemplados na proposta."
+    },
+    "responsive_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mobile_strategy": {
+          "type": "string",
+          "description": "Como a experiência foi adaptada para mobile."
+        },
+        "desktop_strategy": {
+          "type": "string",
+          "description": "Como a experiência foi adaptada para desktop."
+        },
+        "breakpoints_considered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Breakpoints considerados."
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "checks"],
+      "properties": {
+        "passed": {
+          "type": "boolean",
+          "description": "Indica se a solução passou na validação interna."
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "description": "Checklist de validação."
+        },
+        "issues_found": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Problemas encontrados, se houver."
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Recomendações para melhoria."
+        }
+      }
+    },
+    "deliverables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["figma", "handoff"],
+      "properties": {
+        "figma": {
+          "$ref": "#/$defs/figmaDeliverable"
+        },
+        "handoff": {
+          "$ref": "#/$defs/handoffDeliverable"
+        },
+        "wireframe_generated": {
+          "type": "boolean",
+          "description": "Indica se wireframe foi gerado."
+        },
+        "high_fidelity_generated": {
+          "type": "boolean",
+          "description": "Indica se high-fidelity foi gerado."
+        }
+      }
+    },
+    "memory_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "save_to_memory": {
+          "type": "boolean",
+          "description": "Indica se o resultado deve ser registrado na memória do agente."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tags úteis para busca futura."
+        },
+        "approval_candidate": {
+          "type": "boolean",
+          "description": "Indica se o layout é candidato a padrão aprovado."
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Erros de execução, quando houver."
+    },
+    "frontend_handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "screen_name",
+        "screen_type",
+        "primary_goal",
+        "implementation_priority",
+        "sections",
+        "components",
+        "states",
+        "responsive_behavior",
+        "implementation_notes"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "screen_name": {
+          "type": "string"
+        },
+        "screen_type": {
+          "type": "string"
+        },
+        "primary_goal": {
+          "type": "string"
+        },
+        "implementation_priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "default",
+              "hover",
+              "focus",
+              "active",
+              "disabled",
+              "loading",
+              "empty",
+              "error",
+              "success"
+            ]
+          }
+        },
+        "responsive_behavior": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mobile_strategy": {
+              "type": "string"
+            },
+            "desktop_strategy": {
+              "type": "string"
+            },
+            "breakpoints_considered": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "implementation_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "validation_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assets_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "name", "purpose"],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Ordem da seção na tela."
+        },
+        "name": {
+          "type": "string",
+          "description": "Nome da seção."
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Função da seção."
+        },
+        "key_elements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Elementos importantes da seção."
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "source"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome do componente."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["design-system", "new-proposal"],
+          "description": "Origem do componente."
+        },
+        "variant": {
+          "type": "string",
+          "description": "Variante utilizada."
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Papel do componente na interface."
+        },
+        "justification": {
+          "type": "string",
+          "description": "Justificativa obrigatória quando source = new-proposal."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "new-proposal"
+              }
+            }
+          },
+          "then": {
+            "required": ["justification"]
+          }
+        }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome da validação executada."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["passed", "warning", "failed"],
+          "description": "Resultado do check."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Observações do check."
+        }
+      }
+    },
+    "figmaDeliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["published"],
+      "properties": {
+        "published": {
+          "type": "boolean",
+          "description": "Indica se houve publicação no Figma."
+        },
+        "file_id": {
+          "type": "string",
+          "description": "Identificador do arquivo Figma."
+        },
+        "page_name": {
+          "type": "string",
+          "description": "Página onde o layout foi publicado."
+        },
+        "frame_name": {
+          "type": "string",
+          "description": "Nome do frame principal."
+        },
+        "node_id": {
+          "type": "string",
+          "description": "Node ID do frame principal, se disponível."
+        }
+      }
+    },
+    "handoffDeliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated"],
+      "properties": {
+        "generated": {
+          "type": "boolean",
+          "description": "Indica se o handoff foi gerado."
+        },
+        "frontend_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Notas para o frontend-agent ou time de implementação."
+        },
+        "implementation_priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"],
+          "description": "Prioridade sugerida para implementação."
+        },
+        "assets_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Assets necessários para implementação."
+        }
+      }
+    }
+  }
+}

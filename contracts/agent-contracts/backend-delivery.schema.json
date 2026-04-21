@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kd-ai-platform/contracts/backend-delivery.schema.json",
+  "title": "BackendDelivery",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "generatedAt",
+    "agent",
+    "inputDecisionRef",
+    "delivery",
+    "implementationPlan",
+    "artifacts",
+    "apiSurface",
+    "frontendHandoff",
+    "confidence"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent": {
+      "type": "string",
+      "const": "backend-agent"
+    },
+    "inputDecisionRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "primaryTarget",
+        "secondaryTargets",
+        "needsFrontend",
+        "frontendReason",
+        "needsBFFChanges",
+        "suggestedBFFTargets"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "evolve",
+            "create",
+            "extend",
+            "refactor"
+          ]
+        },
+        "primaryTarget": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondaryTargets": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "needsFrontend": { "type": "boolean" },
+        "frontendReason": {
+          "type": "string"
+        },
+        "needsBFFChanges": { "type": "boolean" },
+        "suggestedBFFTargets": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "implementationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "filesToCreate",
+        "filesToUpdate"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filesToCreate": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "filesToUpdate": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedFiles"],
+      "properties": {
+        "generatedFiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "type"],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "apiSurface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "newEndpoints",
+        "bffEndpoints"
+      ],
+      "properties": {
+        "newEndpoints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "bffEndpoints": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "frontendHandoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "appTarget",
+        "uiUseCases",
+        "dataContracts",
+        "bffDependencies"
+      ],
+      "properties": {
+        "required": { "type": "boolean" },
+        "appTarget": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uiUseCases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dataContracts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "bffDependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "level"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "level": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    }
+  }
+}

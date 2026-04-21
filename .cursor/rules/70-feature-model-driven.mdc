@@ -1,0 +1,19 @@
+---
+description: Feature-model-driven execution rules
+alwaysApply: true
+globs:
+  - "**/*"
+---
+
+# Feature-model-driven rules
+
+1. The feature model is the source of truth — never override it manually in code.
+2. Feature classification lives in `platform-core/feature-model/featureClassifier.ts` — add new domains there.
+3. Feature config (entities, flows, states) lives in `platform-core/feature-model/featureModelBuilder.ts` — add new feature types there.
+4. Build a feature model first (`runManagerOrchestrator`) — never skip this step.
+5. Build evidence from real inspection — `evidenceBundle` must have real `frontInspection` and `backendInspection`, never empty arrays.
+6. Render artifacts from the feature model + evidence bundle — never from hardcoded templates.
+7. Use workspace-local code as source of truth before any external source.
+8. Protected files must never be fully replaced automatically.
+9. Reject apply if generated source contains TODO placeholders.
+10. If `classificationConfidence` is `low` — warn the user and ask for a more specific goal before proceeding.
